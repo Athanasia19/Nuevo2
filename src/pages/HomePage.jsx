@@ -7,9 +7,9 @@ const HomePage = () => {
 
   console.log("home: ", recipes);
   return (
-    <div className="h-screen p-5">
-      <h1 className="text-3xl font-bold">Recipe Lists</h1>
-      <div className="flex flex-row gap-5 p-5">
+    <div className="h-screen py-5 px-10">
+      <h1 className="text-2xl font-bold">Recipe List</h1>
+      <div className="flex flex-row gap-5 py-5">
         <RecipeCard recipes={recipes} />
       </div>
     </div>

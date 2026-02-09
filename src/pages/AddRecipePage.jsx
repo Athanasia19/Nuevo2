@@ -1,9 +1,9 @@
 import RecipeForm from '../components/form/RecipeForm'
 const AddRecipePage = () => {
-
+  
   return (
-    <div className="h-screen p-5">
-        <RecipeForm />
+    <div className="h-screen py-5 px-10">
+      <RecipeForm title="Add Recipe" />
     </div>
   );
 };
