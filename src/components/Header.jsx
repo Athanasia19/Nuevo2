@@ -7,6 +7,15 @@ import RecipeForm from './form/RecipeForm';
 const Header = () => {
   const [open, setOpen] = useState(false);
 
+  const [formData, setFormData] = useState({
+    name: "",
+    image: "",
+    description: "",
+    ingredients: [],
+    instructions: [],
+    favorite: false,
+  });
+
   return (
     <div className="flex flex-row px-5 py-3 items-center justify-between border-b">
       <Link to="/" className="flex flex-row items-center gap-2">
@@ -32,7 +41,12 @@ const Header = () => {
           </li>
         </ul>
       </nav>
-      <RecipeForm title="Add Recipe" isOpen={open} closeModal={() => setOpen(false)} />
+      <RecipeForm
+        title="Add Recipe"
+        isOpen={open}
+        closeModal={() => setOpen(false)}
+        formData={formData}
+        setFormData={setFormData} />
     </div>
   );
 };

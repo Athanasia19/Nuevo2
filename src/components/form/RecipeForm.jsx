@@ -2,20 +2,24 @@
 // import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import RecipeButton from '../button/RecipeButton';
-import { IoAddSharp } from "react-icons/io5";
+import { IoAddSharp, IoCloseSharp } from "react-icons/io5";
 
-const RecipeForm = ({ title, isOpen, closeModal }) => {
+const RecipeForm = ({ title, isOpen, closeModal, formData, setFormData }) => {
     const [ingredients, setIngredients] = useState([]);
     const [instructions, setInstructions] = useState([]);
 
-    const [formData, setFormData] = useState({
-        name: "",
-        image: "",
-        description: "",
-        ingredients: [],
-        instructions: [],
-        favorite: false,
-    });
+    const disableScroll = () => {
+        const scrollTop = window.scrollY
+        const scrollLeft = window.scrollX
+
+        window.onscroll = () => {
+            window.scrollTo(scrollLeft, scrollTop)
+        };
+    };
+
+    const enableScroll = () => {
+        window.onscroll = null
+    };
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -75,10 +79,15 @@ const RecipeForm = ({ title, isOpen, closeModal }) => {
         })
     };
 
+    const handleSubmit  = (e) => {
+         
+    };
 
     return (
-        <div className={`fixed inset-0 bg-gray-500/20 items-center justify-center backdrop-blur-sm z-50 ${isOpen ? "flex" : "hidden"} overflow-x-hidden`}>
-            <div className="flex flex-col w-[50vw] bg-gray-50 rounded-2xl gap-y-2 shadow-sm drop-shadow-xl">
+        <div className={`h-screen fixed inset-0 bg-gray-500/20 items-center justify-center backdrop-blur-sm z-50 ${isOpen ? "flex" : "hidden"} overflow-hidden`}
+            onWheel={disableScroll}
+        >
+            <div className="max-h-[90vh] w-[60vw] flex flex-col bg-gray-50 rounded-2xl gap-y-2 shadow-sm drop-shadow-xl overflow-y-auto">
                 <h1 className="font-bold text-xl  px-5 pt-5 pb-2 text-shadow-md">{title}</h1>
                 <div className="border-b"></div>
                 <section className="pt-2  p-5">
@@ -137,14 +146,14 @@ const RecipeForm = ({ title, isOpen, closeModal }) => {
                                     </RecipeButton>
                                 </div>
                                 <div>
-                                    <ul>
+                                    <ul className="flex flex-row flex-wrap items-center gap-1.5 mt-2">
                                         {
                                             formData.ingredients.map((ingredient) => {
                                                 return (
-                                                    <li>
+                                                    <li key={ingredient.id} className="flex flex-row bg-[#EDEDED] items-center justify-around px-2 border-[1.5px] border-gray-700 rounded-2xl">
                                                         {ingredient.name}
-                                                        <RecipeButton >
-                                                            
+                                                        <RecipeButton style="pl-1.5 mt-0.5" >
+                                                            <IoCloseSharp />
                                                         </RecipeButton>
                                                     </li>
                                                 )
@@ -170,16 +179,43 @@ const RecipeForm = ({ title, isOpen, closeModal }) => {
                                         <IoAddSharp className="w-5 h-5" />
                                     </RecipeButton>
                                 </div>
+                                {
+                                    formData.ingredients.length > 0 &&
+                                    <div className="flex flex-row bg-gray-200 pl-5 mt-2 items-center rounded-md">
+                                        <ol className="w-full list-decimal px-3 py-1">
+                                            {
+                                                formData.instructions.map((instruction) => {
+                                                    return (
+                                                        <span key={instruction.id} className="w-full flex">
+                                                            <li className="w-full flex-row px-3 py-1 items-center justify-between rounded-md">
+                                                                {instruction.description}
+                                                            </li>
+                                                            <RecipeButton className="p-5">
+                                                                <IoCloseSharp />
+                                                            </RecipeButton>
+                                                        </span>
+                                                    )
+                                                })
+                                            }
+                                        </ol>
+                                    </div>
+                                }
+
                             </div>
                         </div>
                         <div className="flex items-center justify-end gap-2 pt-4">
                             <RecipeButton
                                 style="bg-[#EDEDED] border py-2 px-10 rounded-4xl"
-                                onClick={() => closeModal(false)}>
+                                onClick={() => {
+                                    closeModal(false)
+                                    enableScroll()
+                                }}>
                                 Cancel
                             </RecipeButton>
                             <RecipeButton
-                                style="bg-black text-white py-2 px-10 rounded-4xl">
+                                style="bg-black text-white py-2 px-10 rounded-4xl"
+                                // onClick={}
+                                >
                                 Submit
                             </RecipeButton>
                         </div>

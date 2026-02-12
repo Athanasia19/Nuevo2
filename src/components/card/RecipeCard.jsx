@@ -4,7 +4,7 @@ import RecipeButton from '../button/RecipeButton';
 import { FiEdit2 } from "react-icons/fi";
 import { LuTrash2 } from "react-icons/lu";
 
-const RecipeCard = ({ recipes, setRecipes }) => {
+const RecipeCard = ({ recipes, setRecipes, setOpen, setSelected }) => {
     const location = useLocation();
 
     const handleFavorite = (id) => {
@@ -33,11 +33,16 @@ const RecipeCard = ({ recipes, setRecipes }) => {
                                     location.pathname == "/update" &&
                                     <div className="relative z-20">
                                         <RecipeButton
-                                            style="absolute bg-white p-1.5 top-1.5 right-10 rounded-2xl">
+                                            style="absolute bg-white p-1.5 top-1.5 right-10 rounded-2xl"
+                                            onClick={() => {
+                                                setOpen(true)
+                                                setSelected(recipe)
+                                            }}>
                                             <FiEdit2 />
                                         </RecipeButton>
                                         <RecipeButton
-                                            style="absolute bg-white p-1.5 top-1.5 right-1.5 rounded-2xl">
+                                            style="absolute bg-white p-1.5 top-1.5 right-1.5 rounded-2xl"
+                                            onClick={() => handleDelete(recipe.id)}>
                                             <LuTrash2 />
                                         </RecipeButton>
                                     </div>
@@ -62,7 +67,6 @@ const RecipeCard = ({ recipes, setRecipes }) => {
                                                 <FaRegHeart />
                                         }
                                     </RecipeButton>
-
                                 </div>
                                 <p className="text-xs line-clamp-3">
                                     {recipe.description}
