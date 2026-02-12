@@ -1,8 +1,11 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import image from '../assets/images/Nuevo_2.png';
 import RecipeButton from '../components/button/RecipeButton';
-import { Link } from 'react-router-dom';
+import RecipeForm from './form/RecipeForm';
 
 const Header = () => {
+  const [open, setOpen] = useState(false);
 
   return (
     <div className="flex flex-row px-5 py-3 items-center justify-between border-b">
@@ -22,14 +25,14 @@ const Header = () => {
             <Link to="/update" className="font-medium">Manage</Link>
           </li>
           <li className="font-medium">
-            <RecipeButton style="bg-black text-white py-3 px-5 rounded-4xl">
-              <Link to="/add">
-                Add Recipe
-              </Link>
+            <RecipeButton style="bg-black text-white py-3 px-5 rounded-4xl"
+              onClick={() => setOpen(true)}>
+              Add Recipe
             </RecipeButton>
           </li>
         </ul>
       </nav>
+      <RecipeForm title="Add Recipe" isOpen={open} closeModal={() => setOpen(false)} />
     </div>
   );
 };

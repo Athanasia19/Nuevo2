@@ -6,7 +6,6 @@ export { RecipesContext }
 
 const RecipesContextProvider = ({children}) => {
     const [recipes, setRecipes] = useState(Recipe);
-    console.log("rec: ",recipes);
 
     return (
         <RecipesContext value={{recipes, setRecipes}}>

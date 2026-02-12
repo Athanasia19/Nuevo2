@@ -5,13 +5,12 @@ import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/HomePage.jsx";
 import Favorite from "./pages/FavoriteListPage.jsx";
 import RecipeDetails from "./pages/RecipeDetailsPage.jsx";
-import AddRecipePage from "./pages/AddRecipePage.jsx";
+// import AddRecipePage from "./pages/AddRecipePage.jsx";
 import ManageRecipePage from "./pages/ManageRecipePage.jsx";
 import UpdateRecipePage from "./pages/UpdateRecipePage.jsx";
 
 
 const App = () => {
-
   return (
     <RecipesContextProvider>
       <HashRouter>
@@ -24,7 +23,7 @@ const App = () => {
                 path="/recipe/:slug"
                 element={<RecipeDetails />}
               />
-              <Route path="/add" element={<AddRecipePage />} />
+              {/* <Route path="/add" element={<AddRecipePage />} /> */}
               <Route path="/update" element={<ManageRecipePage />} />
               <Route path="/update/:id" element={<UpdateRecipePage />} />
 
